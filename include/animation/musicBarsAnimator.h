@@ -20,9 +20,8 @@ public:
     using Storage = models::SimpleContainer<float>;
     using StoragePtr = std::shared_ptr<Storage>;
 
-    static constexpr std::size_t defaultDesiredCount{63};
-
     MusicBarsAnimator(MusicBarsStatePtr musicBarsState,
+        std::size_t desiredCount,
         StoragePtr storagePtr);
 
     MusicBarsStatePtr getMusicBarsState() const noexcept;
@@ -40,6 +39,7 @@ public:
 
 private:
     MusicBarsStatePtr m_musicBarsState{};
+    std::size_t m_desiredCount;
     StoragePtr m_storage;
 };
 

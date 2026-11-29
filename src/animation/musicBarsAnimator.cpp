@@ -42,12 +42,16 @@ namespace monsterCatVisualizer::animation
 {
 
 MusicBarsAnimator::MusicBarsAnimator(MusicBarsStatePtr musicBarsState,
+    std::size_t desiredCount,
     StoragePtr storagePtr)
     : m_musicBarsState(std::move(musicBarsState)),
+    m_desiredCount(desiredCount),
     m_storage(std::move(storagePtr))
 {
     if (!m_musicBarsState)
         throw std::runtime_error("MusicBarsAnimator: empty musicBarsState");
+    if (!m_desiredCount)
+        throw std::invalid_argument("MusicBarsAnimator: zero desired count");
     if (!m_storage)
         throw std::runtime_error("MusicBarsAnimator: empty storage");
 }
@@ -65,9 +69,9 @@ MusicBarsAnimator::StoragePtr MusicBarsAnimator::getStorage() const noexcept
 void MusicBarsAnimator::initialize(std::int32_t /* viewportWidth */,
     std::int32_t /* viewportHeight */)
 {
-    m_storage->doForStorage([](auto& storage)
+    m_storage->doForStorage([this](auto& storage)
         {
-            storage.assign(defaultDesiredCount, 0.0f);
+            storage.assign(m_desiredCount, 0.0f);
         });
 }
 

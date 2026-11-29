@@ -16,6 +16,7 @@ public:
     struct StateDescriptor
     {
         primitives::ColorRGBA<> color{0, 0, 0, 0};
+        double fadeInSeconds{};
         /** Offset of music bars panel's center in NVS */
         primitives::Vector2<> panelCenterOffset{};
         /** Size of music bars panel in NVS */
